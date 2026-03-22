@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karar Çarkı</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="images/png" href="images/logo1.png">
+    <link rel="apple-touch-icon" href="images/logo1.png">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Karar Çarkı</h1>
+        <div class="input-group">
+            <input type="text" id="optionInput" placeholder="Bir seçenek yazın..." autocomplete="off">
+            <button id="addBtn">Ekle</button>
+        </div>
+
+        <div class="wheel-wrapper">
+            <div class="pointer"></div>
+            <canvas id="wheel" width="800" height="800"></canvas>
+        </div>
+
+        <button id="spinBtn" disabled>Çarkı Çevir</button>
+    </div>
+
+    <div class="modal-overlay" id="resultModal">
+        <div class="modal-content">
+            <h2>Gelen Seçenek:</h2>
+            <div id="resultText">Elma</div>
+            <div class="modal-buttons">
+                <button id="spinAgainBtn">Tekrar Çevir</button>
+                <button id="newWheelBtn">Yeni Seçenekler</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

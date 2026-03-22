@@ -1,0 +1,214 @@
+:root {
+    --bg-color: #121212;
+    --container-bg: #1e1e24;
+    --text-color: #e0e0e0;
+    --primary-btn: #6366f1;
+    --primary-hover: #4f46e5;
+    --secondary-btn: #3f3f46;
+    --secondary-hover: #52525b;
+    --input-bg: #27272a;
+    --border-color: #3f3f46;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.container {
+    background-color: var(--container-bg);
+    padding: 2rem 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    width: 100%;
+    max-width: 450px; /* Mobilde ve webde ideal genişlik */
+}
+
+h1 {
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+}
+
+input[type="text"]:focus {
+    border-color: var(--primary-btn);
+}
+
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--primary-btn);
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.1s;
+    white-space: nowrap;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+button:disabled {
+    background-color: var(--secondary-btn);
+    color: #888;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.wheel-wrapper {
+    position: relative;
+    margin: 1.5rem auto 2rem auto;
+    width: 100%;
+    max-width: 320px; /* Mobilde taşmayı önler */
+    aspect-ratio: 1 / 1; /* Tam kare olmasını garanti eder */
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Çarkın üstündeki ok */
+.pointer {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 18px solid transparent;
+    border-right: 18px solid transparent;
+    border-top: 35px solid #ef4444;
+    z-index: 10;
+    filter: drop-shadow(0 4px 4px rgba(0,0,0,0.5));
+}
+
+#spinBtn {
+    width: 100%;
+    font-size: 1.2rem;
+    padding: 15px;
+}
+
+/* Sonuç Modal Ekranı */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 100;
+    padding: 1rem;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background-color: var(--container-bg);
+    padding: 2.5rem 1.5rem;
+    border-radius: 20px;
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    transform: scale(0.8);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+    border: 1px solid var(--border-color);
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+
+.modal-content h2 {
+    font-size: 1.2rem;
+    color: #aaa;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+#resultText {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    word-wrap: break-word;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap; /* Mobilde butonlar sığmazsa alt alta atar */
+}
+
+.modal-buttons button {
+    flex: 1;
+    min-width: 130px;
+}
+
+#newWheelBtn {
+    background-color: var(--secondary-btn);
+}
+
+#newWheelBtn:hover {
+    background-color: var(--secondary-hover);
+}
+
+/* Küçük ekranlar için medya sorgusu */
+@media (max-width: 380px) {
+    #resultText { font-size: 2rem; }
+    .modal-content { padding: 2rem 1rem; }
+    .pointer { top: -10px; border-top-width: 25px; border-left-width: 12px; border-right-width: 12px; }
+}
